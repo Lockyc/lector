@@ -16,7 +16,7 @@ path = "src/main.rs"
 tauri-build = { version = "2", features = [] }
 # The sidebar chrome: this crate is a thin include_str! wrapper, and build.rs writes the assets into
 # frontendDist before generate_context! embeds that dir.
-chrome-core = { git = "https://github.com/Lockyc/chrome-core", rev = "ce97ce6ec62a2d7cc7e66ab5108a51142771a953" }
+chrome-core = { git = "https://github.com/Lockyc/chrome-core", rev = "f3d6fe38d9c6af3e6538785774cda033cfcd89b9" }
 # Zero-dep by default — build_stamp() + materialize_scripts() are all build.rs needs.
 # `default-features = false` is LOAD-BEARING: without it this build-dep drags in the whole tauri tree.
 shell-core = { git = "https://github.com/Lockyc/shell-core", rev = "578ff7329d4fe20943fbb29368a37b99d7e89f13", default-features = false }

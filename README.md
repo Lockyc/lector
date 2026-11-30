@@ -134,6 +134,11 @@ finds) plus any warnings, and
 `lector fmt [--check] [path]` rewrites a config in house style. Both default to the config path
 above.
 
+## Limits
+
+macOS only. Tabs and roots come from the config file: the sidebar opens, unloads and pops out
+tabs but doesn't add them.
+
 ## Related
 
 lector's siblings share its sidebar, config and app shell:

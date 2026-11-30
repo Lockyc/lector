@@ -49,7 +49,7 @@ each update's signature is checked first.
 - **Collapse the sidebar** (**⌃⌘S**) to a thin strip; rest the pointer on the window's left edge
   to slide it back in.
 - **Pop out a tab** (**⌘⇧O**) into its own window; closing that window returns it.
-- **Windows** — **Window ▸ New Window…** adds one, right-clicking a window's name banner edits or
+- **Windows** — **Window ▸ New Window…** (**⌥⌘N**) adds one, right-clicking a window's name banner edits or
   deletes it, and with no window open at launch lector lists them all; closing the last window
   quits lector. With no config it offers
   **Create a starter config**.
@@ -152,10 +152,7 @@ just test     # cargo test --workspace
 just gate     # the full pre-merge gate
 ```
 
-lector builds on four pinned shared crates — [compositor](https://github.com/lockyc/compositor),
-[chrome-core](https://github.com/lockyc/chrome-core), [config-core](https://github.com/lockyc/config-core)
-and [shell-core](https://github.com/lockyc/shell-core). Working against a local checkout of one,
-the hooks and the release process: [CLAUDE.md](CLAUDE.md).
+Branch model, the shared-core workflow and releasing: [CLAUDE.md](CLAUDE.md).
 
 ## License
 

@@ -117,6 +117,8 @@ Land order for a change that spans a shared core and lector: push the core chang
 
 ## Branch model
 
+Every release reads [`docs/release-queue.md`](docs/release-queue.md) first and runs each entry it makes due.
+
 Two long-lived branches: **`dev`** is the integration trunk — all work lands here. **`main`** carries the latest tagged release and stays a clean ancestor of `dev`; it advances only by fast-forwarding to a release commit, or by a documentation-only commit immediately forward-merged back into `dev`. Never commit code directly to `main`.
 
 ## Release model

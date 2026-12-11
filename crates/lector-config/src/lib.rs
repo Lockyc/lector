@@ -85,9 +85,6 @@ pub struct LectorWindow {
     /// title — the warden/family way is that title never selects a tab).
     #[serde(default)]
     pub open_on_launch: bool,
-    /// Loose (ungrouped) tabs. They render in a leading headerless section, before any group.
-    #[serde(default, rename = "tab")]
-    pub tabs: Vec<Tab>,
     #[serde(default, rename = "root")]
     pub roots: Vec<RawRoot>,
 }
@@ -216,12 +213,7 @@ pub fn parse_and_validate(src: &str) -> Result<(Config, Vec<Warning>), ConfigErr
             }
             Ok(())
         };
-        for tab in w
-            .extra
-            .tabs
-            .iter()
-            .chain(w.groups.iter().flat_map(|g| &g.tabs))
-        {
+        for tab in w.tabs.iter().chain(w.groups.iter().flat_map(|g| &g.tabs)) {
             check_tab(tab)?;
         }
         for raw in &w.extra.roots {
@@ -248,6 +240,15 @@ pub fn parse_and_validate(src: &str) -> Result<(Config, Vec<Warning>), ConfigErr
                 warnings.push(Warning {
                     window: w.title.clone(),
                     message: format!("root dir missing or not a directory: {}", rd.dir.display()),
+                });
+            } else if let Some((_, e)) = config_core::unreadable_roots(std::slice::from_ref(&rd))
+                .into_iter()
+                .next()
+            {
+                // Its projects would quietly not appear: say why.
+                warnings.push(Warning {
+                    window: w.title.clone(),
+                    message: format!("root dir can't be read: {}: {e}", rd.dir.display()),
                 });
             }
         }
@@ -363,19 +364,15 @@ impl WindowTabs for WindowConfig {
         let wid = window_label;
         let mut views = Vec::new();
         let mut seen: std::collections::HashMap<String, u32> = std::collections::HashMap::new();
-        // Loose tabs (group `None`) first, then each group's tabs (group `Some(name)`), all in
-        // file order, sharing one dir-label dedup map so duplicate dirs across the window still
-        // get distinct labels.
-        let entries = self
-            .extra
-            .tabs
-            .iter()
-            .map(|t| (t, Option::<String>::None))
-            .chain(
-                self.groups
-                    .iter()
-                    .flat_map(|g| g.tabs.iter().map(move |t| (t, Some(g.name.clone())))),
-            );
+        // Loose tabs (config-core's `Window::tabs`, group `None`) first, rendered in a leading
+        // headerless section, then each group's tabs (group `Some(name)`), all in file order,
+        // sharing one dir-label dedup map so duplicate dirs across the window still get distinct
+        // labels.
+        let entries = self.tabs.iter().map(|t| (t, Option::<String>::None)).chain(
+            self.groups
+                .iter()
+                .flat_map(|g| g.tabs.iter().map(move |t| (t, Some(g.name.clone())))),
+        );
         for (tab, group) in entries {
             let base = dir_label(&tab.dir);
             let n = seen.entry(base.clone()).or_insert(0);
@@ -477,7 +474,7 @@ load_on_open = true
     fn parses_a_valid_config() {
         let (cfg, warnings) = parse_and_validate(VALID).unwrap();
         assert_eq!(cfg.windows.len(), 1);
-        assert_eq!(cfg.windows[0].extra.tabs[0].dir, "~/Developer/homelab");
+        assert_eq!(cfg.windows[0].tabs[0].dir, "~/Developer/homelab");
         assert_eq!(cfg.windows[0].groups[0].tabs[0].title, "compositor");
         assert!(cfg.windows[0].groups[0].tabs[0].load_on_open);
         // A dir that doesn't exist warns (see rejects/warns tests) but never errors.
@@ -527,7 +524,7 @@ load_on_open = true
         let (cfg, _) = parse_and_validate(&src).unwrap();
         assert!(!cfg.windows[0].open_on_start);
         // lector's own keys still land in its extras.
-        assert_eq!(cfg.windows[0].extra.tabs.len(), 1);
+        assert_eq!(cfg.windows[0].tabs.len(), 1);
         assert!(!cfg.windows[0].extra.open_on_launch);
     }
 
@@ -633,7 +630,7 @@ title = "W"
         // tab on last-good config. It surfaces on select instead, via the chrome's error bar.
         let src = "[[window]]\ntitle = \"W\"\n[[window.tab]]\ntitle = \"Gone\"\ndir = \"/definitely/not/here\"\n";
         let (cfg, warnings) = parse_and_validate(src).unwrap();
-        assert_eq!(cfg.windows[0].extra.tabs.len(), 1);
+        assert_eq!(cfg.windows[0].tabs.len(), 1);
         assert!(warnings.iter().any(|w| w.message.contains("dir missing")));
     }
 
@@ -905,6 +902,28 @@ dir = "~/work"
         assert_eq!(roots[0].depth, 3);
         assert_eq!(roots[1].name, "work"); // basename default
         assert_eq!(roots[1].depth, config_core::DEFAULT_ROOT_DEPTH);
+    }
+
+    #[test]
+    fn an_unreadable_root_dir_warns() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = std::env::temp_dir().join(format!("lector-locked-root-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o000)).unwrap();
+        let src = format!(
+            "[[window]]\ntitle = \"W\"\n[[window.root]]\ndir = \"{}\"\n",
+            dir.display()
+        );
+        let got = parse_and_validate(&src);
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755)).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let (_cfg, warnings) = got.unwrap();
+        assert!(
+            warnings
+                .iter()
+                .any(|w| w.message.starts_with("root dir can't be read:")),
+            "{warnings:?}"
+        );
     }
 
     #[test]

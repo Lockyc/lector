@@ -2,64 +2,41 @@
 
 # lector
 
-[![Release](https://img.shields.io/github/v/release/lockyc/lector?sort=semver&label=release)](https://github.com/lockyc/lector/releases/latest)
-![Platform](https://img.shields.io/badge/platform-macOS-555)
-![Rust](https://img.shields.io/badge/rust-CE412B?logo=rust&logoColor=white)
-![Tauri](https://img.shields.io/badge/Tauri%20v2-24C8DB?logo=tauri&logoColor=white)
-[![License](https://img.shields.io/github/license/lockyc/lector)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/lockyc/lector?sort=semver&label=release)](https://github.com/lockyc/lector/releases/latest) ![Platform](https://img.shields.io/badge/platform-macOS-555) ![Rust](https://img.shields.io/badge/rust-CE412B?logo=rust&logoColor=white) ![Tauri](https://img.shields.io/badge/Tauri%20v2-24C8DB?logo=tauri&logoColor=white) [![License](https://img.shields.io/github/license/lockyc/lector)](LICENSE)
 
 > **Dormant.** lector still works and keeps taking shared-core updates and releases, but it isn't under active development.
 
-Read the Markdown in your local repos as rendered sites while you edit them. Each repo opens as a
-themed site in a sidebar of tabs, rendered live from its working tree: saving a `.md` file
-updates the page immediately — no build step, no deploy, nothing published.
+Read the Markdown in your local repos as rendered sites while you edit them. Each repo opens as a themed site in a sidebar of tabs, rendered live from its working tree: saving a `.md` file updates the page immediately — no build step, no deploy, nothing published.
 
 ![lector with five public repos in its sidebar, mycelium's README rendered with its page contents alongside](docs/screenshots/lector.png)
 
 ## Install
 
-**Download:** grab `lector-<version>-macos.zip` from the
-[latest release](https://github.com/lockyc/lector/releases/latest), unzip, and move `lector.app`
-to `/Applications`. Releases are signed and notarized.
+**Download:** grab `lector-<version>-macos.zip` from the [latest release](https://github.com/lockyc/lector/releases/latest), unzip, and move `lector.app` to `/Applications`. Releases are signed and notarized.
 
-**Or build from source** (needs Rust and the Xcode Command Line Tools). The installer keeps its
-source clone in `~/.lector`, installs `/Applications/lector.app` and seeds your config; re-run it
-to rebuild from the latest source:
+**Or build from source** (needs Rust and the Xcode Command Line Tools). The installer keeps its source clone in `~/.lector`, installs `/Applications/lector.app` and seeds your config; re-run it to rebuild from the latest source:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/lockyc/lector/main/install.sh | bash
 ```
 
-lector updates itself: on launch, every 6 hours, and from **lector ▸ Check for Updates…**, an
-*Update available* bar offers **Update & Relaunch**. Nothing installs without your approval, and
-each update's signature is checked first.
+lector updates itself: on launch, every 6 hours, and from **lector ▸ Check for Updates…**, an *Update available* bar offers **Update & Relaunch**. Nothing installs without your approval, and each update's signature is checked first.
 
 ## Features
 
-- **One config file** declares windows, each with loose tabs and named groups of tabs; each tab
-  points at a local doc repo. Edits hot-reload on save, and a window added, removed or retitled
-  opens or closes live.
-- **Roots find repos for you.** Point a `[[window.root]]` at a projects folder and every git repo
-  under it becomes a tab, shown as a collapsible folder tree with a `⟳` rescan button.
-- **Tabs load on select**, rendered by [compositor](https://github.com/lockyc/compositor); the
-  sidebar dot shows which are loaded, and **⌘W** unloads the active one.
-- **Edit in place** — compositor's topbar toggle turns the rendered page into an editor that
-  saves back to the `.md`.
+- **One config file** declares windows, each with loose tabs and named groups of tabs; each tab points at a local doc repo. Edits hot-reload on save, and a window added, removed or retitled opens or closes live.
+- **Roots find repos for you.** Point a `[[window.root]]` at a projects folder and every git repo under it becomes a tab, shown as a collapsible folder tree with a `⟳` rescan button.
+- **Tabs load on select**, rendered by [compositor](https://github.com/lockyc/compositor); the sidebar dot shows which are loaded, and **⌘W** unloads the active one.
+- **Edit in place** — compositor's topbar toggle turns the rendered page into an editor that saves back to the `.md`.
 - **Sidebar search** (**⌘⇧F**) narrows the list by tab title, folder path or group name.
-- **Collapse the sidebar** (**⌃⌘S**) to a thin strip; rest the pointer on the window's left edge
-  to slide it back in.
+- **Collapse the sidebar** (**⌃⌘S**) to a thin strip; rest the pointer on the window's left edge to slide it back in.
 - **Pop out a tab** (**⌘⇧O**) into its own window; closing that window returns it.
-- **Windows** — **Window ▸ New Window…** (**⌥⌘N**) adds one, right-clicking a window's name banner edits or
-  deletes it, and with no window open at launch lector lists them all; closing the last window
-  quits lector. With no config it offers
-  **Create a starter config**.
-- **Navigation** — mouse side buttons and the ◀ ▶ ⌂ buttons, a page-load bar, **⌘⇧[** / **⌘⇧]**
-  for the previous / next tab and **⌘1–⌘9** to jump to one.
+- **Windows** — **Window ▸ New Window…** (**⌥⌘N**) adds one, right-clicking a window's name banner edits or deletes it, and with no window open at launch lector lists them all; closing the last window quits lector. With no config it offers **Create a starter config**.
+- **Navigation** — mouse side buttons and the ◀ ▶ ⌂ buttons, a page-load bar, **⌘⇧[** / **⌘⇧]** for the previous / next tab and **⌘1–⌘9** to jump to one.
 
 ## Configuration
 
-`~/.config/lector/config.toml` (override with `LECTOR_CONFIG`). A fuller example is
-[`examples/config.toml`](examples/config.toml).
+`~/.config/lector/config.toml` (override with `LECTOR_CONFIG`). A fuller example is [`examples/config.toml`](examples/config.toml).
 
 ```toml
 density = "compact"
@@ -128,23 +105,15 @@ colour = "#4a9"
 | `name` | basename of `dir` | The root's folder label in the sidebar. |
 | `depth` | `6` | How many levels deep to scan (≥ 1). |
 
-The app binary, `/Applications/lector.app/Contents/MacOS/lector`, doubles as a config tool:
-`lector validate [path]` prints the resolved windows, tabs and roots (with the projects each root
-finds) plus any warnings, and
-`lector fmt [--check] [path]` rewrites a config in house style. Both default to the config path
-above.
+The app binary, `/Applications/lector.app/Contents/MacOS/lector`, doubles as a config tool: `lector validate [path]` prints the resolved windows, tabs and roots (with the projects each root finds) plus any warnings, and `lector fmt [--check] [path]` rewrites a config in house style. Both default to the config path above.
 
 ## Limits
 
-macOS only. Tabs and roots come from the config file: the sidebar opens, unloads and pops out
-tabs but doesn't add them.
+macOS only. Tabs and roots come from the config file: the sidebar opens, unloads and pops out tabs but doesn't add them.
 
 ## Related
 
-lector's siblings share its sidebar, config and app shell:
-[warden](https://github.com/lockyc/warden) — terminals,
-[curator](https://github.com/lockyc/curator) — browser tabs,
-[flotilla](https://github.com/lockyc/flotilla) — document workspaces.
+lector's siblings share its sidebar, config and app shell: [warden](https://github.com/lockyc/warden) — terminals, [curator](https://github.com/lockyc/curator) — browser tabs, [flotilla](https://github.com/lockyc/flotilla) — document workspaces.
 
 ## Development
 

@@ -28,7 +28,7 @@ lector updates itself: on launch, every 6 hours, and from **lector ▸ Check for
 - **Roots find repos for you.** Point a `[[window.root]]` at a projects folder and every git repo under it becomes a tab, shown as a collapsible folder tree with a `⟳` rescan button.
 - **Tabs load on select**, rendered by [compositor](https://github.com/lockyc/compositor); the sidebar dot shows which are loaded, and **⌘W** unloads the active one.
 - **Edit in place** — compositor's topbar toggle turns the rendered page into an editor that saves back to the `.md`.
-- **Sidebar search** (**⌘⇧F**) narrows the list by tab title, folder path or group name.
+- **Sidebar search** (**⌘⇧F**) narrows the list by tab title, folder path or group name, the tabs you use most first.
 - **Collapse the sidebar** (**⌃⌘S**) to a thin strip; rest the pointer on the window's left edge to slide it back in.
 - **Pop out a tab** (**⌘⇧O**) into its own window; closing that window returns it.
 - **Windows** — **Window ▸ New Window…** (**⌥⌘N**) adds one, right-clicking a window's name banner edits or deletes it, and with no window open at launch lector lists them all; closing the last window quits lector. With no config it offers **Create a starter config**.
